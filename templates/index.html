@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{siteTitle}}</title>
+  <meta name="description" content="{{siteDescription}}">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="index.html" aria-current="page">{{siteTitle}}</a>
+    <button class="theme-toggle" type="button" hidden>다크 모드</button>
+  </header>
+  <main>
+    <h1 class="intro">{{siteDescription}}</h1>
+    {{posts}}
+  </main>
+</body>
+</html>
