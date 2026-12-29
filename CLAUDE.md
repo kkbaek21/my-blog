@@ -19,6 +19,7 @@ lib/            markdown.js(마크다운 → HTML), front-matter.js(글 정보 �
 build.js        posts/를 읽어 dist/를 생성. 블로그 이름과 소개는 맨 위 SITE에 있다
 test/           변환기와 빌드 테스트
 .github/        GitHub Pages 배포 워크플로
+.claude/        Claude Code 설정. 확인 없이 실행할 명령(git, npm test, npx live-server)
 dist/           빌드 결과. 직접 수정하지 않고 git에도 올리지 않는다
 ```
 
