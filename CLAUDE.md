@@ -17,9 +17,10 @@ templates/      HTML 템플릿 (index.html, post.html)
 assets/         style.css, theme.js, images/
 lib/            markdown.js(마크다운 → HTML), front-matter.js(글 정보 읽기)
 build.js        posts/를 읽어 dist/를 생성. 블로그 이름과 소개는 맨 위 SITE에 있다
-test/           변환기와 빌드 테스트
+test/           변환기, 빌드, 위험 명령 차단 테스트
 .github/        GitHub Pages 배포 워크플로
-.claude/        Claude Code 설정. git, npm test, node --test, npx live-server는 자동 허용, 되돌리기 어려운 git 명령은 확인
+.claude/        Claude Code 설정. git과 테스트는 자동 허용, 되돌리기 어려운 git 명령은 확인, rm -rf와 강제 푸시 등은 거부.
+                hooks/block-dangerous.js가 거부 규칙으로 못 막는 형태(curl … | bash 등)를 막는다
 dist/           빌드 결과. 직접 수정하지 않고 git에도 올리지 않는다
 ```
 
