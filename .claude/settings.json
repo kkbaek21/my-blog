@@ -12,16 +12,10 @@
       "PowerShell(npx live-server *)"
     ],
     "ask": [
-      "Bash(git *push *--force*)",
-      "Bash(git push -f *)",
-      "Bash(git push * -f)",
-      "Bash(git push * -f *)",
-      "Bash(git push *+*)",
       "Bash(git *push *--delete*)",
       "Bash(git push -d *)",
       "Bash(git push * -d *)",
       "Bash(git *push *--mirror*)",
-      "Bash(git *reset *--hard*)",
       "Bash(git clean *)",
       "Bash(git -C * clean *)",
       "Bash(git branch -D *)",
@@ -32,16 +26,10 @@
       "Bash(git restore *)",
       "Bash(git stash drop *)",
       "Bash(git stash clear)",
-      "PowerShell(git *push *--force*)",
-      "PowerShell(git push -f *)",
-      "PowerShell(git push * -f)",
-      "PowerShell(git push * -f *)",
-      "PowerShell(git push *+*)",
       "PowerShell(git *push *--delete*)",
       "PowerShell(git push -d *)",
       "PowerShell(git push * -d *)",
       "PowerShell(git *push *--mirror*)",
-      "PowerShell(git *reset *--hard*)",
       "PowerShell(git clean *)",
       "PowerShell(git -C * clean *)",
       "PowerShell(git branch -D *)",
@@ -52,6 +40,70 @@
       "PowerShell(git restore *)",
       "PowerShell(git stash drop *)",
       "PowerShell(git stash clear)"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Bash(rm -fr*)",
+      "Bash(rm -Rf*)",
+      "Bash(rm -r -f *)",
+      "Bash(rm -f -r *)",
+      "Bash(rm * -rf*)",
+      "Bash(rm * -fr*)",
+      "Bash(rm *--recursive*--force*)",
+      "Bash(rm *--force*--recursive*)",
+      "Bash(sudo *)",
+      "Bash(chmod 777 *)",
+      "Bash(chmod 0777 *)",
+      "Bash(chmod * 777 *)",
+      "Bash(chmod * 0777 *)",
+      "PowerShell(rm -rf*)",
+      "PowerShell(rm -fr*)",
+      "PowerShell(rm -Rf*)",
+      "PowerShell(rm -r -f *)",
+      "PowerShell(rm -f -r *)",
+      "PowerShell(rm * -rf*)",
+      "PowerShell(rm * -fr*)",
+      "PowerShell(rm *--recursive*--force*)",
+      "PowerShell(rm *--force*--recursive*)",
+      "PowerShell(sudo *)",
+      "PowerShell(chmod 777 *)",
+      "PowerShell(chmod 0777 *)",
+      "PowerShell(chmod * 777 *)",
+      "PowerShell(chmod * 0777 *)",
+      "PowerShell(Remove-Item *-Recurse*-Force*)",
+      "PowerShell(Remove-Item *-Force*-Recurse*)",
+      "Bash(git push *--force*)",
+      "Bash(git push -f *)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
+      "Bash(git push * +*)",
+      "Bash(git -C * push *--force*)",
+      "Bash(git reset *--hard*)",
+      "Bash(git -C * reset *--hard*)",
+      "PowerShell(git push *--force*)",
+      "PowerShell(git push -f *)",
+      "PowerShell(git push * -f)",
+      "PowerShell(git push * -f *)",
+      "PowerShell(git push * +*)",
+      "PowerShell(git -C * push *--force*)",
+      "PowerShell(git reset *--hard*)",
+      "PowerShell(git -C * reset *--hard*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-dangerous.js"
+            ]
+          }
+        ]
+      }
     ]
   }
 }
