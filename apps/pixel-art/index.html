@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>픽셀 아트 에디터</title>
+  <meta name="description" content="16×16 격자에 도트를 찍어 그림을 그리고 PNG로 저장하는 에디터">
+  <link rel="icon" href="data:,">
+  <script>
+    // 화면이 그려지기 전에 블로그에서 고른 테마를 적용한다.
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch { /* 저장소가 막혀 있으면 기본 테마를 쓴다. */ }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="drawing.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>픽셀 아트 에디터</h1>
+    <!-- 화면 낭독기가 방향키를 가로채지 않도록 application 역할을 쓴다. 칸의 위치와 색은 #status로 알린다. -->
+    <div class="board" id="board" role="application" aria-label="그림 격자, 16행 16열" aria-describedby="hint" tabindex="0"></div>
+    <div class="palette" id="palette" role="group" aria-label="색상 팔레트"></div>
+    <div class="buttons">
+      <button class="button" id="eraser" type="button" aria-pressed="false"><span class="check" aria-hidden="true"></span>지우개</button>
+      <button class="button" id="clear" type="button">전체 지우기</button>
+      <button class="button" id="save" type="button" disabled>PNG 저장</button>
+    </div>
+    <p class="hint" id="hint">누르거나 끌어서 그려요. 방향키와 Space도 돼요.</p>
+    <p class="visually-hidden" id="status" role="status"></p>
+  </main>
+</body>
+</html>
