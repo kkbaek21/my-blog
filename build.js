@@ -35,11 +35,9 @@ function renderListItem(post) {
     : '';
   return `<li class="post-item">
   <time datetime="${post.date}">${formatDate(post.date)}</time>
-  <div>
-    <h2><a href="posts/${post.slug}.html">${escapeHtml(post.title)}</a></h2>
-    ${description}
-    ${renderTags(post.tags)}
-  </div>
+  <h2><a href="posts/${post.slug}.html">${escapeHtml(post.title)}</a></h2>
+  ${description}
+  ${renderTags(post.tags)}
 </li>`;
 }
 

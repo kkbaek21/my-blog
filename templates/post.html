@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <title>{{title}} | {{siteTitle}}</title>
   <meta name="description" content="{{description}}">
   <script src="../assets/theme.js"></script>
@@ -12,15 +12,17 @@
 <body>
   <header class="site-header">
     <a class="site-name" href="../index.html">{{siteTitle}}</a>
-    <button class="theme-toggle" type="button" hidden>다크 모드</button>
+    <button class="theme-toggle" type="button" hidden>라이트 모드</button>
   </header>
   <main>
-    <article>
+    <article class="post">
       <header class="post-header">
         <h1>{{title}}</h1>
+      </header>
+      <div class="post-meta">
         <time datetime="{{date}}">{{dateText}}</time>
         {{tags}}
-      </header>
+      </div>
       <div class="post-body">
 {{content}}
       </div>

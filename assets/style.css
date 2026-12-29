@@ -1,34 +1,32 @@
+/* 기본은 검은 배경의 네온 테마다. 라이트 테마는 버튼으로 골랐을 때만 쓴다. */
 :root {
-  color-scheme: light;
-  --bg: #fcfcfa;
-  --surface: #f1f2ee;
-  --text: #22272a;
-  --muted: #5c6468;
-  --line: #d9dcd6;
-  --accent: #0a6650;
-}
-
-/* 다크 색상을 바꿀 때는 아래 두 블록을 함께 고친다. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #16191b;
-    --surface: #202427;
-    --text: #dfe3e2;
-    --muted: #9ea7a8;
-    --line: #343a3d;
-    --accent: #7fcdb2;
-  }
-}
-
-:root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #16191b;
-  --surface: #202427;
-  --text: #dfe3e2;
-  --muted: #9ea7a8;
-  --line: #343a3d;
-  --accent: #7fcdb2;
+  --bg: #000000;
+  --surface: #07140c;
+  --text: #5cff95;
+  --muted: #35c96c;
+  --line: #1c5c35;
+  --title: #ff5fd2;
+  --link: #35efff;
+  --title-glow: 0 0 6px rgba(255, 95, 210, 0.55), 0 0 28px rgba(255, 30, 190, 0.6);
+  --link-glow: 0 0 6px rgba(53, 239, 255, 0.45), 0 0 24px rgba(0, 200, 255, 0.5);
+  --sign-glow: 0 0 14px rgba(255, 30, 190, 0.55), inset 0 0 14px rgba(255, 30, 190, 0.35);
+  --post-glow: 0 0 14px rgba(0, 200, 255, 0.45), inset 0 0 14px rgba(0, 200, 255, 0.2);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fbfffc;
+  --surface: #eaf7ee;
+  --text: #0b4f29;
+  --muted: #3a6b4c;
+  --line: #a9d3b7;
+  --title: #b0007a;
+  --link: #00617a;
+  --title-glow: none;
+  --link-glow: none;
+  --sign-glow: none;
+  --post-glow: none;
 }
 
 *,
@@ -44,7 +42,7 @@ html {
 }
 
 body {
-  max-width: 720px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 0 20px 80px;
   background: var(--bg);
@@ -55,8 +53,12 @@ body {
   overflow-wrap: anywhere;
 }
 
+main {
+  min-width: 0;
+}
+
 a {
-  color: var(--accent);
+  color: var(--link);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
@@ -66,8 +68,8 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
 }
 
 h1,
@@ -76,7 +78,7 @@ h3,
 h4,
 h5,
 h6 {
-  line-height: 1.4;
+  line-height: 1.35;
   text-wrap: balance;
 }
 
@@ -85,23 +87,30 @@ time {
   font-size: 0.88rem;
 }
 
-/* 상단 */
+/* 간판: 좁은 화면에서는 위쪽 가로, 넓은 화면에서는 왼쪽 세로 */
 
 .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 0;
+  padding: 20px 0;
 }
 
 .site-name {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  color: var(--text);
-  font-weight: 700;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 3px solid var(--title);
+  border-radius: 14px;
+  box-shadow: var(--sign-glow);
+  color: var(--title);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
   text-decoration: none;
+  text-shadow: var(--title-glow);
 }
 
 .theme-toggle {
@@ -109,7 +118,7 @@ time {
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 12px;
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -118,54 +127,88 @@ time {
 }
 
 .theme-toggle:hover {
-  background: var(--surface);
+  border-color: var(--text);
 }
 
 /* 글 목록 */
 
 .intro {
-  margin: 40px 0;
-  font-size: 1.6rem;
+  max-width: 11em;
+  margin: 36px 0 40px;
+  color: var(--title);
+  font-size: clamp(2.1rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-shadow: var(--title-glow);
 }
 
 .post-list {
+  display: grid;
+  gap: 20px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .post-item {
-  padding: 24px 0;
-  border-top: 1px solid var(--line);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* 최신 글은 항상 켜져 있고, 나머지는 가리킬 때 켜진다. */
+.post-item:first-child,
+.post-item:hover,
+.post-item:focus-within {
+  border-color: var(--link);
+  box-shadow: var(--post-glow);
 }
 
 .post-item h2 {
-  margin: 0;
-  font-size: 1.2rem;
+  margin: 6px 0 10px;
+  font-size: 1.35rem;
 }
 
 .post-item h2 a {
-  display: block;
-  padding: 9px 0;
-  color: var(--text);
   text-decoration: none;
 }
 
-.post-item h2 a:hover {
-  color: var(--accent);
-  text-decoration: underline;
+/* 간판 전체를 누를 수 있게 한다. */
+.post-item h2 a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  content: "";
+}
+
+.post-item h2 a:focus-visible {
+  outline: none;
+}
+
+.post-item h2 a:focus-visible::after {
+  outline: 2px solid var(--link);
+  outline-offset: 6px;
+}
+
+.post-item:first-child h2 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  text-shadow: var(--link-glow);
 }
 
 .post-description {
   margin: 0;
-  color: var(--muted);
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
-  margin: 8px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   color: var(--muted);
   font-size: 0.88rem;
@@ -178,15 +221,29 @@ time {
 
 /* 글 */
 
-.post-header {
-  margin: 40px 0;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line);
+.post-header h1 {
+  max-width: 18em;
+  margin: 36px 0 20px;
+  color: var(--title);
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-shadow: var(--title-glow);
 }
 
-.post-header h1 {
-  margin: 0 0 12px;
-  font-size: 1.8rem;
+.post-meta {
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--line);
+}
+
+.post-meta .tags {
+  margin-top: 4px;
+}
+
+.post-body {
+  min-width: 0;
+  max-width: 680px;
 }
 
 .post-body > :first-child {
@@ -200,6 +257,7 @@ time {
 .post-body h5,
 .post-body h6 {
   margin: 2.2em 0 0.7em;
+  color: var(--title);
 }
 
 .post-body h1 {
@@ -251,7 +309,7 @@ time {
 
 .post-body blockquote {
   padding-left: 18px;
-  border-left: 3px solid var(--line);
+  border-left: 3px solid var(--title);
   color: var(--muted);
 }
 
@@ -276,7 +334,8 @@ time {
 .post-body pre {
   overflow-x: auto;
   padding: 16px 18px;
-  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   background: var(--surface);
   line-height: 1.6;
 }
@@ -308,6 +367,10 @@ time {
   vertical-align: top;
 }
 
+.table-scroll th {
+  color: var(--title);
+}
+
 .table-scroll .align-center {
   text-align: center;
 }
@@ -317,15 +380,21 @@ time {
 }
 
 .post-nav {
-  margin-top: 64px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  margin-top: 56px;
 }
 
 .post-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--link);
+  border-radius: 14px;
+  text-decoration: none;
+}
+
+.post-nav a:hover {
+  box-shadow: var(--post-glow);
 }
 
 @media (min-width: 640px) {
@@ -333,22 +402,94 @@ time {
     font-size: 18px;
   }
 
-  .site-header {
-    padding: 28px 0;
-  }
-
-  .intro,
-  .post-header {
-    margin-top: 56px;
-  }
-
-  .post-header h1 {
-    font-size: 2.1rem;
+  .post-list {
+    grid-template-columns: 1fr 1fr;
   }
 
   .post-item {
+    padding: 28px;
+  }
+
+  /* 최신 글과, 짝이 없는 마지막 글은 한 줄을 다 쓴다. */
+  .post-item:first-child,
+  .post-item:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+
+  .post-item:first-child {
+    padding: 40px;
+  }
+}
+
+@media (min-width: 860px) {
+  body {
     display: grid;
-    grid-template-columns: 9.5rem 1fr;
-    align-items: baseline;
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 64px;
+    padding: 0 32px 96px;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100vh;
+    padding: 40px 0;
+  }
+
+  .site-name {
+    min-height: 0;
+    max-height: calc(100vh - 160px);
+    padding: 28px 16px;
+    border-width: 4px;
+    border-radius: 22px;
+    font-size: 3.2rem;
+    writing-mode: vertical-rl;
+  }
+
+  .intro,
+  .post-header h1 {
+    margin-top: 48px;
+  }
+
+  .intro {
+    margin-bottom: 64px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 680px) minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .post-header {
+    grid-column: 1 / -1;
+    margin-bottom: 28px;
+  }
+
+  .post-meta {
+    position: sticky;
+    top: 48px;
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    padding: 4px 0 4px 20px;
+    border-bottom: 0;
+    border-left: 2px solid var(--line);
+  }
+
+  .post-body {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-item {
+    transition: none;
   }
 }

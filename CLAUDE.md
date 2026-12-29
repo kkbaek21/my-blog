@@ -18,6 +18,7 @@ assets/         style.css, theme.js, images/
 lib/            markdown.js(마크다운 → HTML), front-matter.js(글 정보 읽기)
 build.js        posts/를 읽어 dist/를 생성. 블로그 이름과 소개는 맨 위 SITE에 있다
 test/           변환기와 빌드 테스트
+.github/        GitHub Pages 배포 워크플로
 dist/           빌드 결과. 직접 수정하지 않고 git에도 올리지 않는다
 ```
 
@@ -29,6 +30,10 @@ node --test       # 테스트 실행
 ```
 
 결과는 `dist/index.html`을 브라우저로 열어 확인한다. `file://`로도 열리도록 링크와 자산은 상대 경로로 쓴다.
+
+## 배포
+
+`main`에 push하면 `.github/workflows/deploy.yml`이 테스트와 빌드를 거쳐 GitHub Pages(https://kkbaek21.github.io/my-blog/)에 배포한다. 테스트나 빌드가 실패하면 배포하지 않는다.
 
 ## 글 형식
 
@@ -61,6 +66,9 @@ draft: false
 
 ## 디자인
 
+- 콘셉트는 밤거리의 네온 간판이다. 검은 배경에 본문은 초록, 제목은 분홍, 링크는 하늘색을 쓴다.
+- 빛 번짐(glow)은 간판, 큰 제목, 목록의 글 상자, 버튼에만 쓴다. 본문 글자에는 쓰지 않는다.
+- 너비 860px부터 블로그 이름이 왼쪽 세로 간판이 되고, 1100px부터 글 날짜와 태그가 본문 오른쪽에 놓인다.
 - 본문 폭은 최대 약 680px, 글자 크기 17~18px, 줄 간격 1.7 이상.
 - 글꼴은 시스템 글꼴을 쓰고, 한글은 `word-break: keep-all`과 `overflow-wrap: anywhere`를 함께 적용한다.
 - 색은 `style.css` 맨 위의 CSS 변수로만 정의한다. 다른 곳에 색상값을 직접 쓰지 않는다.
@@ -68,7 +76,7 @@ draft: false
 
 ### 다크 모드
 
-- 기본값은 `prefers-color-scheme`(시스템 설정)을 따른다.
+- 기본값은 시스템 설정과 관계없이 검은 배경의 다크 테마다. 라이트 테마는 전환 버튼으로 골랐을 때만 쓴다.
 - 전환 버튼의 선택은 `localStorage`에 저장하고 `<html data-theme="dark|light">`로 적용한다.
 - 저장된 테마는 `<head>`에서 CSS보다 먼저 적용해 화면 깜빡임을 막는다.
 

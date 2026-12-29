@@ -3,7 +3,6 @@
 // <head>에서 CSS보다 먼저 실행되어 저장된 테마를 화면이 그려지기 전에 적용한다.
 (() => {
   const root = document.documentElement;
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   const readSaved = () => {
     try {
@@ -24,7 +23,7 @@
   const saved = readSaved();
   if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
 
-  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches);
+  const isDark = () => root.dataset.theme !== 'light';
 
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.querySelector('.theme-toggle');
@@ -37,7 +36,6 @@
       save(theme);
       updateLabel();
     });
-    systemDark.addEventListener('change', updateLabel);
     updateLabel();
     button.hidden = false;
   });
