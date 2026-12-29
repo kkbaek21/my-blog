@@ -89,3 +89,71 @@ test('order가 정수가 아니면 빌드를 실패시킨다', (t) => {
   const { root } = setup(t, { 'a.md': post('a', '2026-01-01', 'order: 첫째\n') });
   assert.throws(() => build(root), /posts\/a\.md: order/);
 });
+
+function addApp(root, slug, files) {
+  for (const [file, text] of Object.entries(files)) {
+    const target = path.join(root, 'apps', slug, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, text);
+  }
+}
+
+const appInfo = (extra) => JSON.stringify({ title: '앱', description: '설명', ...extra });
+
+test('웹앱을 dist에 복사하고 메인 페이지에 카드를 넣는다', (t) => {
+  const { root, read } = setup(t, { 'a.md': post('글', '2026-01-01') });
+  addApp(root, 'timer', {
+    'index.html': '타이머',
+    'js/main.js': '1',
+    'data/guide.md': '앱이 쓰는 문서',
+    'spec.md': '계획',
+    'review.md': '검토',
+    '.env': '비밀',
+    'app.json': appInfo({ title: '<타이머>', description: 'a & b' }),
+  });
+  addApp(root, 'memo', {
+    'index.html': '메모',
+    'preview 1.png': '',
+    'app.json': appInfo({ preview: 'preview 1.png' }),
+  });
+  build(root);
+  assert.equal(read('apps/timer/index.html'), '타이머');
+  assert.equal(read('apps/timer/js/main.js'), '1');
+  assert.equal(read('apps/timer/data/guide.md'), '앱이 쓰는 문서');
+  for (const file of ['spec.md', 'review.md', 'app.json', '.env']) {
+    assert.equal(fs.existsSync(path.join(root, 'dist/apps/timer', file)), false, file);
+  }
+  const index = read('index.html');
+  assert.match(index, /<a href="#apps">웹앱 2<\/a>/);
+  assert.match(index, /<a href="apps\/timer\/index\.html">&lt;타이머&gt;<\/a>/);
+  assert.match(index, /a &amp; b/);
+  assert.match(index, /<iframe src="apps\/timer\/index\.html"/);
+  assert.match(index, /<img src="apps\/memo\/preview%201\.png"/);
+});
+
+test('app.json이 없는 앱은 올리지 않는다', (t) => {
+  t.mock.method(console, 'warn', () => {});
+  const { root, read } = setup(t, {});
+  addApp(root, 'wip', { 'index.html': '작업 중' });
+  build(root);
+  assert.equal(fs.existsSync(path.join(root, 'dist/apps')), false);
+  assert.doesNotMatch(read('index.html'), /id="apps"/);
+  assert.match(console.warn.mock.calls[0].arguments[0], /apps\/wip/);
+});
+
+test('잘못된 앱은 폴더 이름을 알리고 빌드를 실패시킨다', (t) => {
+  const { root } = setup(t, {});
+  addApp(root, 'bad-json', { 'index.html': '', 'app.json': '{' });
+  addApp(root, 'null-json', { 'index.html': '', 'app.json': 'null' });
+  addApp(root, 'no-title', { 'index.html': '', 'app.json': '{"description":"a"}' });
+  addApp(root, 'no-index', { 'app.json': appInfo() });
+  addApp(root, 'no-image', { 'index.html': '', 'app.json': appInfo({ preview: 'x.png' }) });
+  addApp(root, 'outside', { 'index.html': '', 'app.json': appInfo({ preview: '../no-title/index.html' }) });
+  addApp(root, 'Bad_Name', { 'index.html': '', 'app.json': appInfo() });
+  assert.throws(() => build(root), (error) => {
+    for (const name of ['bad-json', 'null-json', 'no-title', 'no-index', 'no-image', 'outside', 'Bad_Name']) {
+      assert.match(error.message, new RegExp(`apps/${name}: `));
+    }
+    return true;
+  });
+});
