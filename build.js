@@ -41,6 +41,53 @@ function renderListItem(post) {
 </li>`;
 }
 
+// category가 있는 글은 분류별로 묶고 order 순서로 보여준다.
+function groupByCategory(posts) {
+  const groups = new Map();
+  for (const post of posts.filter((item) => item.category)) {
+    if (!groups.has(post.category)) groups.set(post.category, []);
+    groups.get(post.category).push(post);
+  }
+  return [...groups]
+    .sort(([a], [b]) => a.localeCompare(b, 'ko'))
+    .map(([name, items], index) => ({
+      name,
+      id: `category-${index + 1}`,
+      posts: items.sort((a, b) => (a.order === b.order ? 0 : a.order - b.order)
+        || a.title.localeCompare(b.title, 'ko')),
+    }));
+}
+
+function renderCategory({ name, id, posts }) {
+  const items = posts.map((post) => {
+    const description = post.description
+      ? `<p class="post-description">${escapeHtml(post.description)}</p>`
+      : '';
+    return `<li><h3><a href="posts/${post.slug}.html">${escapeHtml(post.title)}</a></h3>${description}</li>`;
+  });
+  return `<section class="category" id="${id}">
+  <h2>${escapeHtml(name)}</h2>
+  <ul class="category-list">
+${items.join('\n')}
+  </ul>
+</section>`;
+}
+
+function renderIndex(posts) {
+  if (posts.length === 0) return '<p>아직 글이 없습니다.</p>';
+  const recent = posts.filter((post) => !post.category);
+  const categories = groupByCategory(posts);
+  const parts = [];
+  if (categories.length) {
+    const links = categories
+      .map(({ name, id, posts: items }) => `<a href="#${id}">${escapeHtml(name)} ${items.length}</a>`);
+    parts.push(`<nav class="category-nav" aria-label="분류">${links.join('')}</nav>`);
+  }
+  if (recent.length) parts.push(`<ul class="post-list">\n${recent.map(renderListItem).join('\n')}\n</ul>`);
+  parts.push(...categories.map(renderCategory));
+  return parts.join('\n');
+}
+
 function readPosts(postsDir) {
   const files = fs.existsSync(postsDir)
     ? fs.readdirSync(postsDir).filter((file) => file.toLowerCase().endsWith('.md'))
@@ -77,9 +124,7 @@ function build(root = __dirname) {
   const pages = new Map();
   pages.set('index.html', fillTemplate(readTemplate('index.html'), {
     ...site,
-    posts: posts.length
-      ? `<ul class="post-list">\n${posts.map(renderListItem).join('\n')}\n</ul>`
-      : '<p>아직 글이 없습니다.</p>',
+    posts: renderIndex(posts),
   }));
   const postTemplate = readTemplate('post.html');
   for (const post of posts) {

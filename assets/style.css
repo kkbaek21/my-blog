@@ -219,6 +219,56 @@ time {
   content: "#";
 }
 
+/* 분류 */
+
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: -16px 0 24px;
+}
+
+.category-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.category {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 2px solid var(--line);
+}
+
+.category > h2 {
+  margin: 0 0 16px;
+  color: var(--title);
+  font-size: 1.6rem;
+}
+
+.category-list {
+  display: grid;
+  gap: 12px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-list h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.category-list h3 a {
+  display: block;
+  padding: 11px 0 7px;
+}
+
+.category-list .post-description {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
 /* 글 */
 
 .post-header h1 {
@@ -402,6 +452,7 @@ time {
     font-size: 18px;
   }
 
+  .category-list,
   .post-list {
     grid-template-columns: 1fr 1fr;
   }
