@@ -46,6 +46,8 @@ date: 2026-01-15
 description: 목록에 보일 한 줄 요약
 tags: 일상, 개발
 draft: false
+category: 인문사전
+order: 1
 ---
 
 본문
@@ -54,6 +56,7 @@ draft: false
 - `title`과 `date`(YYYY-MM-DD)는 필수. 없으면 파일 이름을 알리고 빌드를 실패시킨다.
 - `draft: true`인 글은 빌드에서 제외한다.
 - 목록은 최신 날짜순으로 정렬한다.
+- `category`와 `order`는 선택. `category`가 있는 글은 최신 글 목록 대신 목록 아래의 분류 묶음에 `order` 순서로 나온다.
 - 이미지는 `assets/images/`에 두고 `../assets/images/파일명`으로, 다른 글은 `other-post.md`로 연결한다(빌드 때 `.html`로 바뀐다).
 
 ## 변환 규칙

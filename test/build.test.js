@@ -69,3 +69,23 @@ test('글이 없어도 빌드된다', (t) => {
   build(root);
   assert.match(read('index.html'), /아직 글이 없습니다/);
 });
+
+test('category가 있는 글은 분류로 묶고 order 순서로 보여준다', (t) => {
+  const { root, read } = setup(t, {
+    'plain.md': post('보통 글', '2026-01-01'),
+    'b.md': post('둘째', '2026-01-03', 'category: <사전>\norder: 2\n'),
+    'a.md': post('첫째', '2026-01-02', 'category: <사전>\norder: 1\n'),
+  });
+  build(root);
+  const index = read('index.html');
+  const recent = /<ul class="post-list">[\s\S]*?\n<\/ul>/.exec(index)[0];
+  assert.match(recent, /보통 글/);
+  assert.doesNotMatch(recent, /첫째|둘째/);
+  assert.match(index, /<a href="#category-1">&lt;사전&gt; 2<\/a>/);
+  assert.ok(index.indexOf('첫째') < index.indexOf('둘째'));
+});
+
+test('order가 정수가 아니면 빌드를 실패시킨다', (t) => {
+  const { root } = setup(t, { 'a.md': post('a', '2026-01-01', 'order: 첫째\n') });
+  assert.throws(() => build(root), /posts\/a\.md: order/);
+});
