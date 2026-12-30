@@ -64,6 +64,15 @@ test('잘못된 글은 파일 이름을 알리고 기존 dist를 지우지 않�
   assert.match(read('index.html'), /좋은 글/);
 });
 
+test('파일 복사에 실패해도 기존 dist를 지우지 않는다', (t) => {
+  const { root, read } = setup(t, { 'good.md': post('좋은 글', '2026-01-01') });
+  build(root);
+  fs.rmSync(path.join(root, 'assets'), { recursive: true });
+  assert.throws(() => build(root), /assets/);
+  assert.match(read('index.html'), /좋은 글/);
+  assert.ok(fs.existsSync(path.join(root, 'dist/assets/style.css')));
+});
+
 test('글이 없어도 빌드된다', (t) => {
   const { root, read } = setup(t, {});
   build(root);

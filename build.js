@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { renderMarkdown, escapeHtml } = require('./lib/markdown.js');
 const { parsePost } = require('./lib/front-matter.js');
@@ -226,13 +227,22 @@ function build(root = __dirname) {
     }));
   }
 
-  fs.rmSync(dist, { recursive: true, force: true, maxRetries: 3 });
-  fs.mkdirSync(path.join(dist, 'posts'), { recursive: true });
-  fs.cpSync(path.join(root, 'assets'), path.join(dist, 'assets'), { recursive: true });
-  for (const { slug } of apps) {
-    copyApp(path.join(root, 'apps', slug), path.join(dist, 'apps', slug));
+  // 복사하다가 실패해도 기존 dist/가 남도록, 임시 폴더에 모두 만든 뒤 바꾼다.
+  const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'my-blog-dist-'));
+  try {
+    fs.mkdirSync(path.join(staging, 'posts'));
+    fs.cpSync(path.join(root, 'assets'), path.join(staging, 'assets'), { recursive: true });
+    for (const { slug } of apps) {
+      copyApp(path.join(root, 'apps', slug), path.join(staging, 'apps', slug));
+    }
+    for (const [file, html] of pages) fs.writeFileSync(path.join(staging, file), html);
+
+    fs.rmSync(dist, { recursive: true, force: true, maxRetries: 3 });
+    fs.mkdirSync(dist);
+    fs.cpSync(staging, dist, { recursive: true });
+  } finally {
+    fs.rmSync(staging, { recursive: true, force: true, maxRetries: 3 });
   }
-  for (const [file, html] of pages) fs.writeFileSync(path.join(dist, file), html);
   return posts;
 }
 

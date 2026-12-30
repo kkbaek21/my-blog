@@ -21,7 +21,7 @@
   color-scheme: dark;
   --cell: #0d2416;
   --title-glow: 0 0 6px rgba(255, 95, 210, 0.4), 0 0 28px rgba(255, 30, 190, 0.6);
-  --notice: color-mix(in srgb, var(--bg) 86%, transparent);
+  --notice: var(--bg);
   --on-fill: #000000;
   --tile-glow: 0 0 12px -2px var(--color);
 
@@ -48,7 +48,6 @@
   color-scheme: light;
   --cell: #d5ebdc;
   --title-glow: none;
-  --notice: color-mix(in srgb, var(--bg) 90%, transparent);
   --on-fill: #ffffff;
   --tile-glow: none;
 
@@ -67,6 +66,12 @@
   --t32768: #475569;
   --t65536: #1f2937;
   --t131072: #4a044e;
+}
+
+/* color-mix()를 모르는 브라우저에서는 안내창 배경이 투명해지지 않고 불투명한 --bg로 남는다. */
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root { --notice: color-mix(in srgb, var(--bg) 86%, transparent); }
+  :root[data-theme="light"] { --notice: color-mix(in srgb, var(--bg) 90%, transparent); }
 }
 
 *,
